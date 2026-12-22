@@ -11,9 +11,7 @@
   var _k1 = 'tar', _k2 = 'gar', _k3 = 'yen';
   function _pass(){ return _k1 + _k2 + _k3; }
 
-  var _s = '4sDDenMt1z/HvWHURSu2yQ==';
-  var _v = '8tA5PUNpUxOW/PI2';
-  var _w = 'MBTcqdDKwtWjndzOlKEmmiMaRkjhwbEheSsBTE61jrnjYqoZAlsvDBGfLdUCFpJBAXCi25Mwj4RdhQoboVRMtsLde3Ox+mzFQBqffNpB2EVM+N8VtekGrYjtwSxik/vajo4QFAFC40+eQEDmqQTUMKxiFlzxW1gKcp+pFvn6z3sbPLSWlAr84=';
+  var _blob = 'q8F+bs19H2nt4Lbefh5srRMuyccQDjemjA/dX7uiw4khg3h4MYMJ/VdmieTdAxN05znKC1i0MZB1hBzErBqOPYHcUo7bkGo7WoGXwLM/atehA1OM0+ZAGp/+haxcXjvwEFChxaaMQpZgqjKlghwnwRX5pp80uOvLiSgZpfvDN6y8uafy+OJrkcHypO1ENF0En6VhYnDhgVnu5P5CPFQyR2EmxTMz';
 
   function _b(s){ var a = atob(s), u = new Uint8Array(a.length); for (var i=0;i<a.length;i++) u[i]=a.charCodeAt(i); return u; }
 
@@ -22,13 +20,17 @@
   async function _webhook(){
     if(_p) return _p;
     if(!(window.crypto && crypto.subtle)) throw new Error('WebCrypto no disponible (usa https)');
+    var all = _b(_blob);
+    var salt = all.slice(0, 16);
+    var iv = all.slice(16, 28);
+    var cif = all.slice(28);
     var enc = new TextEncoder();
     var base = await crypto.subtle.importKey('raw', enc.encode(_pass()), { name:'PBKDF2' }, false, ['deriveKey']);
     var key = await crypto.subtle.deriveKey(
-      { name:'PBKDF2', salt:_b(_s), iterations:150000, hash:'SHA-256' },
+      { name:'PBKDF2', salt:salt, iterations:150000, hash:'SHA-256' },
       base, { name:'AES-GCM', length:256 }, false, ['decrypt']
     );
-    var plano = await crypto.subtle.decrypt({ name:'AES-GCM', iv:_b(_v) }, key, _b(_w));
+    var plano = await crypto.subtle.decrypt({ name:'AES-GCM', iv:iv }, key, cif);
     _p = new TextDecoder().decode(plano);
     return _p;
   }
