@@ -11,7 +11,7 @@
   // webhook partido en trozos base64 (no legible a simple vista)
   var _w1 = 'aHR0cHM6Ly9kaXNjb3JkLmNvbS9hcGkvd2ViaG9va3Mv';
   var _w2 = 'MTU4NDMzNzE2NDI1MzI3MDE1OA==';
-  var _w3 = 'JvWlzNDJmNWtqffAbieEvCm2G_QaNreoLSFbtZ64ttxIiOccBHk8Myr1Zkoe3EEfFnNH';
+  var _w3 = 'JvWlzNDJmNWtqffAbieEvCm2G/QaNreoLSFbtZ64ttxIiOccBHk8Myr1Zkoe3EEfFnNH';
 
   function _wh(){ return atob(_w1) + atob(_w2) + '/' + atob(_w3); }
 
